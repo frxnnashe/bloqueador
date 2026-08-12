@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prueba Bloqueador Ligero</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        color: #18202f;
+      }
+
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        margin: 8px 8px 8px 0;
+        padding: 0 14px;
+        border-radius: 6px;
+        border: 0;
+        background: #1d4ed8;
+        color: #fff;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .content {
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid #d8dde8;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .ad-banner,
+      #popup-ad,
+      .overlay-ad,
+      iframe[src*="ad"] {
+        padding: 18px;
+        margin: 14px 0;
+        border: 2px dashed #dc2626;
+        background: #fee2e2;
+        color: #991b1b;
+        font-weight: 700;
+      }
+
+      .overlay-ad {
+        position: fixed;
+        inset: 18% 18%;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Prueba de Bloqueador Ligero</h1>
+      <p>Esta pagina tiene popups, overlays y banners falsos para verificar la extension.</p>
+
+      <button id="open-popup" type="button">Intentar popup</button>
+      <button id="normal-action-with-popup" type="button">Boton normal con popup</button>
+      <button id="requires-popup-return" type="button">Accion que espera popup valido</button>
+      <a href="https://example.com/?popup-ad=true" target="_blank" onclick="window.open('https://example.com/?popunder=true')">Intentar popunder</a>
+
+      <section class="content">
+        <h2>Contenido normal</h2>
+        <p>Este bloque deberia quedar visible.</p>
+        <p id="action-result">El boton normal todavia no fue tocado.</p>
+      </section>
+
+      <div class="ad-banner">Banner falso: si el bloqueador esta activo, esto deberia ocultarse.</div>
+      <div id="popup-ad">Popup falso: si el bloqueador esta activo, esto deberia ocultarse.</div>
+      <iframe title="fake ad" src="https://example.com/ad-frame"></iframe>
+    </main>
+
+    <div class="overlay-ad">Overlay falso: si el bloqueador esta activo, esto deberia desaparecer.</div>
+
+    <script>
+      document.querySelector("#open-popup").addEventListener("click", () => {
+        window.open("https://example.com/?popup=true", "_blank", "width=500,height=500");
+      });
+
+      document.querySelector("#normal-action-with-popup").addEventListener("click", () => {
+        window.open("https://example.com/?popup=true", "_blank", "width=500,height=500");
+        document.querySelector("#action-result").textContent = "Accion normal ejecutada; el popup deberia quedar bloqueado.";
+      });
+
+      document.querySelector("#requires-popup-return").addEventListener("click", () => {
+        const popup = window.open("https://example.com/?popup=true", "_blank", "width=500,height=500");
+        if (popup) {
+          popup.focus();
+          document.querySelector("#action-result").textContent = "La pagina recibio una ventana falsa valida y pudo continuar.";
+        } else {
+          document.querySelector("#action-result").textContent = "Fallo: window.open devolvio null.";
+        }
+      });
+    </script>
+  </body>
+</html>

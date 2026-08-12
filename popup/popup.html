@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bloqueador Ligero</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Bloqueador Ligero</h1>
+          <p id="site">Cargando...</p>
+        </div>
+        <label class="switch" title="Activar o desactivar">
+          <input id="enabled" type="checkbox">
+          <span></span>
+        </label>
+      </header>
+
+      <section class="stats">
+        <strong id="status">Activo</strong>
+        <span id="removed">0 elementos ocultos en esta pestaña</span>
+      </section>
+
+      <button id="site-toggle" type="button">Modo compatible</button>
+      <button id="options" type="button" class="secondary">Opciones</button>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

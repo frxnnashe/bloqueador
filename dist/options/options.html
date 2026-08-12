@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opciones - Bloqueador Ligero</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Bloqueador Ligero</h1>
+        <p>Configuracion local para Chrome y navegadores compatibles.</p>
+      </header>
+
+      <section>
+        <h2>Protecciones</h2>
+        <label>
+          <input id="enabled" type="checkbox">
+          Bloqueo general
+        </label>
+        <label>
+          <input id="blockPopups" type="checkbox">
+          Bloquear ventanas emergentes y popunders
+        </label>
+        <label>
+          <input id="cleanOverlays" type="checkbox">
+          Ocultar overlays, modales y banners invasivos
+        </label>
+        <label>
+          <input id="youtubeClean" type="checkbox">
+          Limpiar anuncios visuales de YouTube
+        </label>
+        <label>
+          <input id="strictMode" type="checkbox">
+          Modo estricto para paginas agresivas
+        </label>
+      </section>
+
+      <section>
+        <h2>Sitios en modo compatible</h2>
+        <textarea id="allowlist" spellcheck="false" placeholder="ejemplo.com&#10;subdominio.ejemplo.com"></textarea>
+        <p class="hint">Un dominio por linea. Permite recursos de red del sitio, pero mantiene el bloqueo de popups.</p>
+      </section>
+
+      <footer>
+        <button id="save" type="button">Guardar</button>
+        <span id="saved" aria-live="polite"></span>
+      </footer>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
